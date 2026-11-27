@@ -21,10 +21,10 @@ export default function Home() {
   });
 
   return (
-    <section
-      id="home"
-      className="relative isolate min-h-screen w-full overflow-hidden bg-[#030304] px-6 pb-24 pt-28 text-white sm:px-10 lg:px-20"
-    >
+   <section
+  id="home"
+  className="relative isolate min-h-[89vh] w-full overflow-hidden bg-[#030304] px-6 pt-28 text-white sm:px-10 lg:px-20"
+>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-20 opacity-[0.12] [background-image:linear-gradient(rgba(167,139,250,0.18)_1px,transparent_1px),linear-gradient(90deg,rgba(167,139,250,0.18)_1px,transparent_1px)] [background-size:55px_55px]"
@@ -76,7 +76,7 @@ export default function Home() {
           
            
 
-          <p className="mb-3 mt- text-xs font-bold tracking-[5px] text-violet-300">
+          <p className="mb-3 pt-19 pb-10 text-xs font-bold tracking-[5px] text-violet-300">
             HELLO, I'M
           </p>
 
@@ -121,7 +121,7 @@ export default function Home() {
                       },
                     }
               }
-              className="bg-gradient-to-r from-violet-300 via-purple-400 to-green-300 bg-clip-text pb-2 pr-2 text-transparent drop-shadow-[0_0_25px_rgba(167,139,250,0.18)]"
+              className="bg-gradient-to-r from-violet-300 via-purple-400 pt-5 to-green-300 bg-clip-text pb-2 pr-2 text-transparent drop-shadow-[0_0_25px_rgba(167,139,250,0.18)]"
             >
               Sahoo.
             </motion.span>
@@ -133,7 +133,7 @@ export default function Home() {
             transition={{ delay: 0.7, duration: 0.9, ease: "easeOut" }}
             className="mt-5 text-base font-semibold leading-relaxed sm:text-xl"
           >
-            <span className="text-white">MCA Student</span>
+            <span className="text-white pt-5">MCA Student</span>
             <span className="mx-2 text-emerald-400">|</span>
 
             <motion.span className="inline-block text-emerald-400">
@@ -333,15 +333,9 @@ export default function Home() {
         transition={{ delay: 1.3 }}
         className="absolute bottom-7 left-6 flex items-center gap-3 text-[9px] tracking-[2px] text-zinc-500 transition-colors hover:text-violet-200 sm:left-10 lg:left-20"
       >
-        <span className="h-px w-8 bg-gradient-to-r from-violet-400 to-green-400" />
-        SCROLL TO EXPLORE
+        
 
-        <motion.span
-          animate={reduceMotion ? {} : { y: [0, 4, 0] }}
-          transition={ballTransition(1.5)}
-        >
-          <ArrowDown size={13} />
-        </motion.span>
+       
       </motion.a>
     </section>
   );
