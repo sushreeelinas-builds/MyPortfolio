@@ -9,6 +9,7 @@ import Education from './components/Education.jsx';
 import Achievements from './components/Achievements.jsx';
 import Contact from './components/Contact.jsx';
 import GitHubActivity from "./components/GitHubActivity";
+import Certifications from "./components/Certifications";
 
 export default function App() {
   return <div className="app-shell">
@@ -24,6 +25,7 @@ export default function App() {
         <GitHubActivity />
         <Education />
         <Achievements />
+        <Certifications />
         
         <Contact />
       </main>
