@@ -8,29 +8,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 
-// const certifications = [
-//   {
-//     title: "Python Full Stack Development",
-//     organization: "QLith Innovation Pvt. Ltd.",
-//     duration: "2 Months",
-//     date: "Aug 2026",
-//     image: "/python.jpeg",
-//     link: "#",
-//     color: "from-violet-600 to-purple-950",
-//     accent: "border-violet-400/40",
-//   },
-//   {
-//     title: "AI & Machine Learning Training",
-//     organization: "Nirman Organization · GITAM",
-//     duration: "2.5 Months",
-//     date: "2026",
-//     image: "/certificates/ai-ml.png",
-//     link: "#",
-//     color: "from-emerald-500 to-green-950",
-//     accent: "border-emerald-400/40",
-//   },
-// ];
-
+// CERTIFICATIONS DATA
 const certifications = [
   {
     title: "Python Full Stack Development",
@@ -74,41 +52,116 @@ const certifications = [
   },
 ];
 
+// SAME ANIMATED BACKGROUND AS ACHIEVEMENTS
+function CertificationBackground() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+
+      {/* Base Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#020807] via-[#090713] to-[#05030b]" />
+
+      {/* Emerald Glow */}
+      <motion.div
+        animate={{
+          x: [0, 55, -25, 0],
+          y: [0, -35, 30, 0],
+          scale: [1, 1.15, 0.95, 1],
+        }}
+        transition={{
+          duration: 17,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute -left-40 top-10 h-[450px] w-[450px] rounded-full bg-emerald-500/20 blur-[140px]"
+      />
+
+      {/* Violet Glow */}
+      <motion.div
+        animate={{
+          x: [0, -45, 30, 0],
+          y: [0, 35, -25, 0],
+          scale: [1, 0.9, 1.15, 1],
+        }}
+        transition={{
+          duration: 20,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute -right-40 top-1/4 h-[500px] w-[500px] rounded-full bg-violet-600/20 blur-[150px]"
+      />
+
+      {/* Bottom Green Glow */}
+      <motion.div
+        animate={{
+          x: [0, 35, -30, 0],
+          y: [0, -25, 20, 0],
+        }}
+        transition={{
+          duration: 15,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute -bottom-52 left-1/3 h-[420px] w-[420px] rounded-full bg-green-500/10 blur-[140px]"
+      />
+
+      {/* Animated Grid */}
+      <motion.div
+        animate={{
+          backgroundPosition: ["0px 0px", "48px 48px"],
+        }}
+        transition={{
+          duration: 12,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+        className="absolute inset-0 opacity-[0.10]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(139,92,246,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,0.2) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+        }}
+      />
+
+      {/* Bottom Dark Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#020504]/70" />
+
+    </div>
+  );
+}
 
 const Certifications = () => {
   return (
     <section
       id="certifications"
-      className="relative overflow-hidden bg-[#080510] px-5 py-14 sm:px-8 lg:px-16"
+      className="relative isolate overflow-hidden bg-[#020504] px-5 py-14 text-white sm:px-8 lg:px-16"
     >
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute left-0 top-10 h-64 w-64 rounded-full bg-violet-600/10 blur-[100px]" />
-      <div className="pointer-events-none absolute right-0 bottom-0 h-64 w-64 rounded-full bg-emerald-500/10 blur-[100px]" />
 
-      <div className="relative z-10 mx-auto max-w-7xl">
+      {/* ANIMATED BACKGROUND */}
+      <CertificationBackground />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl">
 
         {/* SECTION HEADER */}
-        <div className="relative z-10 mb-12 mt-4 px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="relative mb-6 text-center"
-          >
-            {/* Background Watermark */}
-            <span className="absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 text-6xl font-black tracking-[12px] text-white/[0.025] sm:text-8xl lg:text-9xl">
-              CERTIFICATE
-            </span>
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="relative mb-12 mt-4 px-4 text-center"
+        >
 
-            <h2 className="text-3xl font-bold tracking-[3px] text-white sm:text-5xl lg:text-6xl">
-              <span className="text-emerald-400">—</span>{" "}
-              MY CERTIFICATIONS{" "}
-              
-              <span className="text-violet-400">—</span>
-            </h2>
-          </motion.div>
-        </div>
+          {/* Background Watermark */}
+          <span className="absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-6xl font-black tracking-[12px] text-white/[0.025] sm:text-8xl lg:text-9xl">
+            CERTIFICATE
+          </span>
+
+          <h2 className="text-3xl font-bold tracking-[3px] text-white sm:text-5xl lg:text-6xl">
+            <span className="text-emerald-400">—</span>{" "}
+            MY CERTIFICATIONS{" "}
+            <span className="text-violet-400">—</span>
+          </h2>
+
+        </motion.div>
 
         {/* CERTIFICATE CARDS */}
         <div className="flex flex-wrap justify-center gap-6 px-2 pb-6 pt-5">
@@ -116,15 +169,33 @@ const Certifications = () => {
           {certifications.map((cert, index) => (
             <motion.div
               key={cert.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{
+                opacity: 0,
+                y: 45,
+                scale: 0.94,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+              }}
+              viewport={{
+                once: true,
+                amount: 0.2,
+              }}
               transition={{
-                duration: 0.6,
-                delay: index * 0.12,
+                duration: 0.65,
+                delay: index * 0.16,
+                ease: "easeOut",
+              }}
+              whileHover={{
+                y: -10,
+                scale: 1.025,
+                transition: { duration: 0.3 },
               }}
               className="group relative h-[370px] w-[250px] flex-shrink-0 sm:w-[280px]"
             >
+
               {/* ENVELOPE BACK */}
               <div
                 className={`absolute bottom-0 left-0 right-0 h-[78%] rounded-xl border ${cert.accent} bg-gradient-to-br ${cert.color} shadow-[0_12px_30px_rgba(0,0,0,0.3)]`}
@@ -144,10 +215,7 @@ const Certifications = () => {
 
                   {/* Seal */}
                   <div className="mx-auto mt-4 flex h-10 w-10 items-center justify-center rounded-full border-4 border-[#682d39] bg-[#7b3541] shadow-md">
-                    <Award
-                      size={20}
-                      className="text-[#e7c9a9]"
-                    />
+                    <Award size={20} className="text-[#e7c9a9]" />
                   </div>
 
                   <h3 className="mt-2 font-serif text-xl font-bold tracking-wide text-[#263452] sm:text-2xl">
@@ -205,7 +273,7 @@ const Certifications = () => {
                     {cert.duration}
                   </div>
 
-                  {/* View Certificate */}
+                  {/* VIEW CERTIFICATE */}
                   <a
                     href={
                       cert.link && cert.link !== "#"
@@ -225,6 +293,7 @@ const Certifications = () => {
 
               {/* ENVELOPE SIDE DETAILS */}
               <div className="absolute bottom-0 left-0 z-30 h-[68%] w-1.5 rounded-bl-xl bg-white/10" />
+
               <div className="absolute bottom-0 right-0 z-30 h-[68%] w-1.5 rounded-br-xl bg-black/15" />
 
             </motion.div>
