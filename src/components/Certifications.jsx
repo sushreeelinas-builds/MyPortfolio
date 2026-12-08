@@ -35,7 +35,7 @@ const certifications = [
     organization: "QLith Innovation Pvt. Ltd.",
     duration: "Recognition",
     date: "Innovation Week 2026",
-    image: "/certificates/strategic-leadership.png",
+    image: "/strategic-leadership.jpeg",
     link: "#",
     color: "from-amber-500 to-orange-950",
     accent: "border-amber-400/40",
@@ -45,17 +45,17 @@ const certifications = [
     organization: "QLith Innovation Pvt. Ltd.",
     duration: "Achievement",
     date: "Innovation Week 2026",
-    image: "/certificates/winning-project.png",
+    image: "/winning-project.jpeg",
     link: "#",
     color: "from-pink-600 to-rose-950",
     accent: "border-pink-400/40",
   },
 ];
 
-// SAME ANIMATED BACKGROUND AS ACHIEVEMENTS
+// ANIMATED BACKGROUND
 function CertificationBackground() {
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
 
       {/* Base Gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#020807] via-[#090713] to-[#05030b]" />
@@ -122,9 +122,8 @@ function CertificationBackground() {
         }}
       />
 
-      {/* Bottom Dark Overlay */}
+      {/* Bottom Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#020504]/70" />
-
     </div>
   );
 }
@@ -133,38 +132,36 @@ const Certifications = () => {
   return (
     <section
       id="certifications"
-      className="relative isolate overflow-hidden bg-[#020504] px-5 py-14 text-white sm:px-8 lg:px-16"
+      className="relative isolate overflow-hidden bg-[#020504] px-6 py-12 text-white sm:px-10 sm:py-16 lg:px-20"
     >
-
-      {/* ANIMATED BACKGROUND */}
+      {/* BACKGROUND */}
       <CertificationBackground />
 
+      {/* SAME CONTAINER AS CONTACT */}
       <div className="relative z-10 mx-auto w-full max-w-7xl">
 
-        {/* SECTION HEADER */}
+        {/* SECTION HEADING */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="relative mb-12 mt-4 px-4 text-center"
+          className="relative mb-10 text-center"
         >
-
           {/* Background Watermark */}
           <span className="absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-6xl font-black tracking-[12px] text-white/[0.025] sm:text-8xl lg:text-9xl">
             CERTIFICATE
           </span>
 
-          <h2 className="text-3xl font-bold tracking-[3px] text-white sm:text-5xl lg:text-6xl">
+          <h2 className="text-3xl font-bold tracking-[3px] text-white sm:text-5xl">
             <span className="text-emerald-400">—</span>{" "}
             MY CERTIFICATIONS{" "}
             <span className="text-violet-400">—</span>
           </h2>
-
         </motion.div>
 
-        {/* CERTIFICATE CARDS */}
-        <div className="flex flex-wrap justify-center gap-6 px-2 pb-6 pt-5">
+        {/* CERTIFICATION CARDS */}
+        <div className="flex w-full flex-wrap justify-center gap-6 pb-6 pt-5">
 
           {certifications.map((cert, index) => (
             <motion.div
@@ -195,7 +192,6 @@ const Certifications = () => {
               }}
               className="group relative h-[370px] w-[250px] flex-shrink-0 sm:w-[280px]"
             >
-
               {/* ENVELOPE BACK */}
               <div
                 className={`absolute bottom-0 left-0 right-0 h-[78%] rounded-xl border ${cert.accent} bg-gradient-to-br ${cert.color} shadow-[0_12px_30px_rgba(0,0,0,0.3)]`}
@@ -206,14 +202,14 @@ const Certifications = () => {
 
                 <div className="px-3 pt-3 text-center">
 
-                  {/* Decorative Line */}
+                  {/* DECORATIVE LINE */}
                   <div className="flex items-center justify-center gap-2 text-[#947e72]">
                     <span className="h-px flex-1 bg-[#b8a79a]" />
                     <span className="text-lg">❧</span>
                     <span className="h-px flex-1 bg-[#b8a79a]" />
                   </div>
 
-                  {/* Seal */}
+                  {/* SEAL */}
                   <div className="mx-auto mt-4 flex h-10 w-10 items-center justify-center rounded-full border-4 border-[#682d39] bg-[#7b3541] shadow-md">
                     <Award size={20} className="text-[#e7c9a9]" />
                   </div>
@@ -226,7 +222,7 @@ const Certifications = () => {
                     OF COMPLETION & ACHIEVEMENT
                   </p>
 
-                  {/* Certificate Image */}
+                  {/* CERTIFICATE IMAGE */}
                   <div className="absolute inset-x-3 bottom-2 top-[140px] overflow-hidden rounded-md bg-white">
                     <img
                       src={cert.image}
@@ -234,25 +230,24 @@ const Certifications = () => {
                       className="h-full w-full object-contain"
                     />
                   </div>
-
                 </div>
               </div>
 
               {/* ENVELOPE FRONT */}
               <div className="absolute bottom-0 left-0 right-0 z-20 h-[68%] overflow-hidden rounded-b-xl border-x border-b border-white/20">
 
-                {/* Envelope Gradient */}
+                {/* ENVELOPE GRADIENT */}
                 <div
                   className={`absolute inset-0 bg-gradient-to-br ${cert.color} opacity-95`}
                 />
 
-                {/* Envelope Flap */}
+                {/* ENVELOPE FLAP */}
                 <div className="absolute inset-x-0 top-0 h-10 bg-black/10 [clip-path:polygon(0_0,100%_0,50%_100%)]" />
 
-                {/* Shine */}
+                {/* SHINE */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-white/5" />
 
-                {/* Certificate Details */}
+                {/* CERTIFICATE DETAILS */}
                 <div className="relative z-10 flex h-full flex-col items-center px-4 pt-8 text-center">
 
                   <h3 className="min-h-[48px] text-base font-bold leading-6 text-white sm:text-lg">
@@ -282,12 +277,11 @@ const Certifications = () => {
                     }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-auto mb-5 inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/15 px-5 py-2.5 text-xs font-bold text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/25 sm:text-sm"
+                    className="mb-5 mt-auto inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/15 px-5 py-2.5 text-xs font-bold text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/25 sm:text-sm"
                   >
                     View Certificate
                     <ExternalLink size={14} />
                   </a>
-
                 </div>
               </div>
 
@@ -295,10 +289,8 @@ const Certifications = () => {
               <div className="absolute bottom-0 left-0 z-30 h-[68%] w-1.5 rounded-bl-xl bg-white/10" />
 
               <div className="absolute bottom-0 right-0 z-30 h-[68%] w-1.5 rounded-br-xl bg-black/15" />
-
             </motion.div>
           ))}
-
         </div>
       </div>
     </section>
